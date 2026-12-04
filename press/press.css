@@ -1,1 +1,52 @@
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#171410;color:#efe9df;font:17px/1.65 system-ui,sans-serif}main,nav{max-width:1100px;margin:auto;padding:1.6rem clamp(1.2rem,4vw,4rem)}nav,.links{display:flex;flex-wrap:wrap;gap:.9rem 1.6rem}nav{justify-content:space-between;border-bottom:1px solid #625748}a{color:#ead2a0;text-underline-offset:.2em}h1,h2,h3{font:normal clamp(2rem,5vw,4rem)/1.1 Georgia,serif}h2{font-size:2rem;margin:0 0 1.2rem}p{max-width:68ch}section{border-top:1px solid #625748;padding:2rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1.5rem}figure{margin:0}img{width:100%;height:auto;display:block;margin-bottom:.6rem}.grid a{display:inline-block}small{color:#ccbfae}footer{margin-top:2rem}
+@import url("/fonts/fonts.css");
+@import url("/fonts/fonts-b.css");
+
+:root {
+  --film: #0c0a08;
+  --paper: #f1ece4;
+  --ink: #17130f;
+  --clay: #a0442f;
+  --rose: #b4786c;
+  --rule: rgba(23,19,15,.16);
+  --display: 'Newsreader', Georgia, serif;
+  --ui: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --edge: max(clamp(20px,5.4vw,72px),calc((100vw - 1100px)/2));
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--film); color: var(--paper); font: 400 16px/1.7 var(--ui); -webkit-font-smoothing: antialiased }
+a { color: inherit; text-underline-offset: .25em }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+nav { display: flex; justify-content: space-between; align-items: center; min-height: 64px; padding: 0 var(--edge); border-bottom: 1px solid #ffffff29 }
+nav a, main > p a { font: 600 12px/1.4 var(--ui); text-decoration: none; letter-spacing: .17em; text-transform: uppercase; padding-block: 12px }
+nav a:hover, main > p a:hover { color: var(--rose) }
+main > p { position: relative; z-index: 1; margin: 0; padding: 36px var(--edge) 0 }
+h1,h2 { font-family: var(--display); font-weight: 200; letter-spacing: -.035em; line-height: 1.02; margin: 0 }
+h1 { font-size: clamp(58px,9vw,126px); padding: clamp(44px,7vw,100px) var(--edge) clamp(36px,6vw,84px) }
+main > .grid { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,4vw,60px); padding: clamp(32px,5vw,68px) var(--edge) }
+.grid img { display: block; width: 100%; height: auto }
+main > .grid a { display: block; text-decoration: none }
+main > .grid img { aspect-ratio: 4/3; object-fit: cover; object-position: 50% 45% }
+main > .grid h2 { font-size: clamp(34px,4vw,60px); padding: 22px 0 16px; border-bottom: 1px solid var(--rule) }
+main > .grid h2::after { content: '↗'; float: right; font: 400 .55em var(--ui); color: var(--clay) }
+main > .grid a:hover h2 { color: var(--clay) }
+main > section { background: var(--paper); color: var(--ink); padding: clamp(40px,6vw,84px) var(--edge); border-bottom: 1px solid var(--rule); display: flow-root }
+section h2 { font-size: clamp(38px,5vw,72px); margin-bottom: .45em }
+section p { max-width: 66ch; margin: 0 0 .85em }
+section p:last-child { margin-bottom: 0 }
+main > section:has(figure) { background: var(--film); color: var(--paper) }
+section .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 24px; align-items: start; margin-top: 32px }
+figure { margin: 0 }
+figcaption { padding: 12px 0; font-size: 15px }
+figcaption a,.links a { display: inline-block; font: 600 12px/1.5 var(--ui); letter-spacing: .10em; text-transform: uppercase; padding-block: 7px }
+figcaption a { color: #dec1b9 }
+.links { display: flex; flex-wrap: wrap; gap: 8px 26px }
+.links a,section > a { color: var(--clay) }
+@media(min-width: 820px) {
+  main > section:has(> p):not(:has(figure)) { display: grid; grid-template-columns: 1fr 1.8fr; column-gap: 6vw; align-content: start }
+  main > section:has(> p):not(:has(figure)) h2 { grid-column: 1; grid-row: 1 }
+  main > section:has(> p):not(:has(figure)) p { grid-column: 2 }
+}
+@media(max-width: 600px) {
+  main > .grid { grid-template-columns: 1fr }
+  main > .grid img { aspect-ratio: 6/5 }
+}
