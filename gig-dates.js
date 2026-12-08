@@ -1,3 +1,27 @@
+(function addDuoviBookings() {
+  const list = document.querySelector('#live #gigs');
+  if (!list) return;
+  const english = document.documentElement.lang.startsWith('en');
+  const shows = [
+    ['2026-12-05', 'Gimo Herrgård', 'Företagsjulfest', 'Company Christmas party'],
+    ['2026-12-06', 'Öregrund', 'Dop', 'Christening'],
+    ['2027-07-24', 'Sala', 'Privat bröllop · Vigsel och mingel', 'Private wedding · Ceremony and drinks reception']
+  ];
+  for (const [date, place, swedishTitle, englishTitle] of shows) {
+    const row = document.createElement('div');
+    row.className = 'gig';
+    row.dataset.date = date;
+    row.dataset.publik = 'nej';
+    for (const [style, value] of [['d', date], ['v', english ? englishTitle : swedishTitle], ['m', place + ' · Duovi']]) {
+      const field = document.createElement('span');
+      field.className = style;
+      field.textContent = value;
+      row.appendChild(field);
+    }
+    list.appendChild(row);
+  }
+})();
+
 /* Ange data-date="ÅÅÅÅ-MM-DD" på varje .gig i respektive sidas HTML.
    Körs före sidans övriga JavaScript, så tomläget, heronotisen och animationerna
    använder rätt lista. Speldagen räknas som kommande hela dagen i svensk tid. */
